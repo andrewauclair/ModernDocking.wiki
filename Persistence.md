@@ -1,1 +1,1 @@
-Persist to files.
+Modern Docking can be configured to persist layouts and properties to XML formatted files. The current layout of all windows in the application can be automatically persisted whenever dockables are docked, undocked, pinned, unpinned or splitters are resized.
