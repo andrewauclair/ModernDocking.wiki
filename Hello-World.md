@@ -106,39 +106,39 @@ Now we have a complete sample that will create a `JFrame` with a dockable with t
 
 ```java
 public class HelloWorld extends JFrame {
-	private static class DockingPanel extends JPanel implements Dockable {
-		private final String text;
+    private static class DockingPanel extends JPanel implements Dockable {
+        private final String text;
 
-		public DockingPanel(String text) {
-			this.text = text;
-		}
-		
-		@Override
-		public String getPersistentID() {
-			return text;
-		}
-		
-		@Override
-		public String getTabText() {
-			return text;
-		}
-	}
+        public DockingPanel(String text) {
+            this.text = text;
+        }
+        
+        @Override
+        public String getPersistentID() {
+            return text;
+        }
+        
+        @Override
+        public String getTabText() {
+            return text;
+        }
+    }
 
-	public HelloWorld() {
-		setSize(400, 300);
-		
-		Docking.initialize(this);
-		
-		RootDockingPanel root = new RootDockingPanel(this);
-		add(root, BorderLayout.CENTER);
+    public HelloWorld() {
+        setSize(400, 300);
+        
+        Docking.initialize(this);
+        
+        RootDockingPanel root = new RootDockingPanel(this);
+        add(root, BorderLayout.CENTER);
 
-		DockingPanel helloWorld = new DockingPanel("Hello World");
-	
-		Docking.registerDockable(helloWorld);
-		
-		Docking.dock(helloWorld, this);
-	}
-	
+        DockingPanel helloWorld = new DockingPanel("Hello World");
+    
+        Docking.registerDockable(helloWorld);
+        
+        Docking.dock(helloWorld, this);
+    }
+    
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new Helloworld().setVisible(true);
     }
